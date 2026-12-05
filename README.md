@@ -1,56 +1,90 @@
-Hello World – Google Cloud Run
-Description
+### Hello World – Google Cloud Run
 
 A simple Node.js application built with Express, containerized using Docker, and deployed to Google Cloud Run.
 
-The project demonstrates the process of deploying a containerized application to Google Cloud.
-Technologies
+This project demonstrates the process of building, containerizing, storing, and deploying an application using Google Cloud services.
 
-    Node.js
-    Express.js
-    Docker
-    Google Artifact Registry
-    Google Cloud Build
-    Google Cloud Run
-    Google Cloud CLI
-
+Technologies Used
+Node.js
+Express.js
+Docker
+Google Cloud CLI (gcloud)
+Google Cloud Build
+Google Artifact Registry
+Google Cloud Run
 Project Structure
+text
+Hello-World-Google-Cloud-Run/
+├── Dockerfile
+├── index.js
+├── package.json
+└── README.md
 
-    index.js – Express application.
-    package.json – Application dependencies and scripts.
-    Dockerfile – Docker image configuration.
+Application
 
-Deployment Process
+The application is a simple Express.js web server.
 
-    Enable Cloud Run and Artifact Registry APIs.
-    Create an Artifact Registry Docker repository.
-    Configure Docker authentication.
-    Build the Docker image using Google Cloud Build.
-    Push the image to Artifact Registry.
-    Deploy the container image to Cloud Run.
+It:
 
+Listens on port 8080 by default.
+Responds to HTTP GET requests at /.
+Returns a greeting message.
+Supports a custom greeting using the NAME environment variable.
 Run Locally
 
 Install dependencies:
-bash
 
+bash
 npm install
 
-Start the application:
-bash
 
+Start the application:
+
+bash
 npm start
 
-The application listens on port 8080 by default.
-Deployment
 
-The application was deployed to Google Cloud Run using Google Cloud CLI.
+Open:
+
+text
+http://localhost:8080
+
+
+Expected response:
+
+text
+Hello World!
+
+Docker
+
+Build the Docker image:
+
+bash
+docker build -t helloworld .
+
+
+Run the container:
+
+bash
+docker run -p 8080:8080 helloworld
+
+Google Cloud Deployment
+
+The application was deployed using the following Google Cloud services:
+
+Cloud Run API and Artifact Registry API were enabled.
+A Docker repository was created in Artifact Registry.
+Docker authentication was configured using Google Cloud CLI.
+Cloud Build was used to build and upload the container image.
+The container image was deployed to Google Cloud Run.
 What I Learned
 
-    Creating a Node.js application with Express.
-    Writing a Dockerfile.
-    Building container images.
-    Using Artifact Registry to store Docker images.
-    Using Cloud Build to build and publish images.
-    Deploying containerized applications to Cloud Run.
-    Working with Google Cloud CLI.
+Through this project, I practiced:
+
+Building a basic backend application with Node.js and Express.
+Creating Docker images using a Dockerfile.
+Understanding containerization.
+Working with Google Cloud CLI.
+Creating repositories in Artifact Registry.
+Building and uploading container images with Cloud Build.
+Deploying containerized applications to Cloud Run.
